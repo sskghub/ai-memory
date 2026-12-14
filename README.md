@@ -16,7 +16,7 @@ Open Claude Code (or Codex, Cursor) and paste:
 Set up my AI memory from https://github.com/sskghub/ai-memory. Read SETUP.md and follow it.
 ```
 
-Your AI asks you a few questions (your backup drive, how long to keep chats, the time), then does everything. It asks before every command. Tested on macOS; on Windows and Linux your AI follows the same steps for that system.
+Your AI does not install anything right away. It first looks at your computer, then asks you a few questions one at a time (your tools, your backup drive, how long to keep chats, the time, automatic recall), each with a recommended answer. It shows you the plan, and starts only after you say yes. It asks before every command. Tested on macOS; on Windows and Linux your AI follows the same steps for that system.
 
 ## What you need
 

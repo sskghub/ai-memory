@@ -20,16 +20,43 @@ You are an AI coding assistant (Claude Code, Codex, Cursor, Gemini CLI or simila
 - Never read conversation files aloud or paste their content into the chat beyond the short test at the end. They can hold private information.
 - Explain each step in one plain sentence before you run it. The person may not be technical.
 
-## Step 1. Ask the questions first
+## Step 1. Interview first. Change nothing until the person says yes.
 
-Detect what you can yourself (operating system, Python version, which of `~/.claude`, `~/.codex`, `~/.gemini` and Cursor exist). Then ask the person these questions together, in plain words, and wait for the answers:
+**Hard rule.** Do not install, download, edit a setting or create a scheduled job until this interview is finished and the person has said "yes" to the plan. Even if they say "just do it", ask the questions first: every answer changes what gets installed. The only thing you may write before the "yes" is the answers file below.
 
-1. "I see you are on <OS> and you use <tools found>. Is that right?"
-2. "Do you have an external drive for the backup? If yes, plug it in and tell me its name, exactly as your computer shows it (Finder on a Mac, This PC on Windows). If no, say none."
-3. Only if they have a drive: "How long should your laptop keep the full conversations? 10 years (uses more disk, the default) or 90 days (saves disk, the drive keeps the rest, but then plug the drive in at least once a month)."
-4. "The summary runs every night at 11:30 PM. Is that time OK?"
-5. "Do you want automatic recall? When your message talks about the past ('like last time', 'what did we decide'), Claude Code gets your 3 best matching past messages without you asking. Recommended: yes." (Claude Code only.)
-6. Only if they have a drive: "Is this a new computer, and does the drive already have an AI Memory folder from your old computer?" If yes, do Step 4b.
+### 1a. Look before you ask
+
+Find out yourself first, without changing anything, so you never ask what you can check:
+- the operating system and version;
+- Python 3.9 or newer (`python3 --version`, Windows `py -3 --version`);
+- which AI tools are used: `~/.claude/projects` (Claude Code), `~/.codex/sessions` (Codex), `~/.gemini` (Gemini CLI), a Cursor install;
+- how big the Claude Code conversations are, and how many days they go back;
+- free space on the computer's disk;
+- drives that are plugged in now (macOS `/Volumes`, Windows drive letters, Linux `/media` and `/run/media`);
+- whether `~/ai-memory` or an earlier setup already exists.
+
+Tell the person in 3 or 4 plain lines what you found.
+
+### 1b. The questions
+
+Ask **one question at a time**. With each question, give **your recommended answer and why**, based on what you found, so the person can just say "yes" or correct you. Wait for the answer before the next question. Skip a question when an earlier answer makes it unneeded. Use plain words; the person may not be technical.
+
+1. **Tools.** "You use <tools found>. Should the memory cover all of them?" Recommend: all of them.
+2. **Computers.** "Is this the only computer you use for AI work?" If they use two, tell them each computer keeps its own memory, and they should run this setup on both.
+3. **New computer.** "Is this a new computer, with an old drive that already has an AI Memory folder?" If yes, Step 4b restores it.
+4. **Backup drive.** "Do you have an external drive for the backup? It keeps your memory safe if this computer breaks, and moves with you to a new one." Recommend yes. If yes: plug it in and tell me its name, exactly as the computer shows it. Check that it appears. If no: everything stays on this computer, with no second copy.
+5. **How long on this computer** (only with a drive). "Keep full conversations on this computer for 10 years, or only 90 days and let the drive keep the rest?" Recommend from the numbers: 90 days if free space is under 50 GB or the conversations are already over 5 GB, otherwise 10 years. With 90 days, they must plug the drive in at least once a month.
+6. **Time.** "The summary runs once a day. When is this computer usually switched on? I suggest 11:30 PM." If the computer is usually off at night, suggest a time it is on. A missed day catches up on the next run anyway.
+7. **Automatic recall** (only if they use Claude Code). "When your message talks about the past, like 'do it the way we decided last time', Claude Code can get your 3 best matching old messages without you asking. Turn it on?" Recommend yes.
+8. **Anything else.** "Anything about your setup I should know? For example a work computer with IT rules, or client files you never want copied to a drive." If it is a managed work computer, tell them to check with their IT team before scheduling jobs, and stop if they are not sure.
+
+### 1c. Save every answer
+
+Before the first question, create `~/ai-memory/SETUP_ANSWERS.md` (create the folder if needed) with today's date and what you found in 1a. After **each** answer, add it to the file before you ask the next question. If a later answer changes an earlier one, correct it. The file is the record of this setup; if the chat is lost, you can continue from it.
+
+### 1d. Show the plan and wait for "yes"
+
+When the questions are done, show the plan as a short table: what you will install, where, the drive and its path, 10 years or 90 days, the time, automatic recall on or off, restore or not, and what will be added to which settings and instruction files. Say: "Nothing is changed yet. Shall I start?" Start Step 2 only after a clear yes. If they change something, update the answers file and show the plan again.
 
 Find the drive path from the name: macOS `/Volumes/<name>`, Windows the drive letter such as `E:\`, Linux `/media/<user>/<name>` or `/run/media/<user>/<name>`. Check the path exists before you use it.
 
