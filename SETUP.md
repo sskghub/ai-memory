@@ -125,7 +125,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ai-memory.nightly.pl
 launchctl kickstart gui/$(id -u)/com.ai-memory.nightly
 ```
 
-A sleeping Mac runs the job when it wakes. `StartOnMount` starts it whenever any drive is plugged in, so the backup begins the moment the backup drive is connected; another drive (a USB stick) also starts it, and the script then skips the copy. Verify: `~/ai-memory/nightly.log` shows a run.
+A sleeping Mac runs the job when it wakes. `StartOnMount` starts it whenever any drive is plugged in, so the backup begins the moment the backup drive is connected; another drive (a USB stick) also starts it, and the script then skips the copy. Verify it with the person: ask them to eject the backup drive and plug it in again, wait one minute, then check that `~/ai-memory/nightly.log` has a new run that ends with "files copied", and that the drive has an `AI Memory` folder. If macOS asks whether Python may access files on a removable volume, tell the person to click Allow, or the copy cannot run.
 
 **Windows (PowerShell).** Use the real Python path, not the Microsoft Store shortcut:
 
