@@ -19,7 +19,7 @@ TOP, MAX_CHARS = 3, 350
 
 PAST = re.compile(r"\b(yesterday|last (week|month|time|night|year)|(few|couple of|two|2|three|3) (days|weeks|months) ago"
                   r"|earlier|before|previous(ly)?|we (decided|discussed|agreed|said|talked|did|made|built|changed|fixed)"
-                  r"|did (we|i)|i (said|told|asked|complained|mentioned)|remember|recall|again|same as|like last"
+                  r"|did (we|i)|i (said|told|asked|complained|mentioned)|remember|again|same as|like last"
                   r"|what was|when did|why did|mundu|inthaku mundu|appudu|malli|gurtu)\b", re.I)
 STOP = set("""about above after again against all also although always among another anything around because been
 before being below between both cannot could does doing done down during each either else even every few from
