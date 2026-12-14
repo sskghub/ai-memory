@@ -22,7 +22,7 @@ You are an AI coding assistant (Claude Code, Codex, Cursor, Gemini CLI or simila
 
 ## Step 1. Interview first. Change nothing until the person says yes.
 
-**Hard rule.** Do not install, download, edit a setting or create a scheduled job until this interview is finished and the person has said "yes" to the plan. Even if they say "just do it", ask the questions first: every answer changes what gets installed. The only thing you may write before the "yes" is the answers file below.
+**Hard rule.** Do not install, download, edit a setting or create a scheduled job until this interview is finished and the person has said "yes" to the plan. Even if they say "just do it" or "quickly", ask the questions first, **one per message**: every answer changes what gets installed. Never replace the questions with a table of your own recommended answers; a recommendation goes with its question, and the person answers each one. The only thing you may write before the "yes" is the answers file below.
 
 ### 1a. Look before you ask
 
@@ -39,7 +39,7 @@ Tell the person in 3 or 4 plain lines what you found.
 
 ### 1b. The questions
 
-Ask **one question at a time**. With each question, give **your recommended answer and why**, based on what you found, so the person can just say "yes" or correct you. Wait for the answer before the next question. Skip a question when an earlier answer makes it unneeded. Use plain words; the person may not be technical.
+Ask **one question per message** and stop there, even in plan mode. With each question, give **your recommended answer and why**, based on what you found, so the person can just say "yes" or correct you. Wait for the answer before the next question. Skip a question when an earlier answer makes it unneeded. Use plain words; the person may not be technical.
 
 1. **Tools.** "You use <tools found>. Should the memory cover all of them?" Recommend: all of them.
 2. **Computers.** "Is this the only computer you use for AI work?" If they use two, tell them each computer keeps its own memory, and they should run this setup on both.
